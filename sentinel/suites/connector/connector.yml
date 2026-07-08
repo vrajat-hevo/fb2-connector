@@ -1,0 +1,18 @@
+name: #Connector Name
+owner: saas-sources
+tests:
+  - name: #test name
+    browserstack_cases:
+      ##browserstack ID
+    file: # filepath relative to tests folder
+    config:
+      source:
+        config:
+          template: # source connector Name
+      destination:
+        config:
+          template: #Destination
+      integration:
+        build_config:
+          stage: #CONFIGURE_PIPELINE/INITIALIZE
+          destination_prefix: random

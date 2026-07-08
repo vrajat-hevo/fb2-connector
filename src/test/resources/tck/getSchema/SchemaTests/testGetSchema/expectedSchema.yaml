@@ -1,0 +1,34 @@
+# =============================================================================
+# Expected Schema Definition
+# =============================================================================
+# Define expected fields for each table to validate schema generation.
+# The SchemaTests will compare actual schema against this definition.
+#
+# Format:
+# - fqn: "table_name"
+#   expected_fields:
+#   - name: "field_name"
+#     position: 0
+#     status: "ACTIVE"
+#     source_type: "VARCHAR"    # VARCHAR, LONG, BOOLEAN, etc.
+#     logical_type: "hudt_varchar"  # hudt_varchar, hudt_long, hudt_boolean, etc.
+#     is_primary_key: true/false
+# =============================================================================
+
+---
+# TODO: Add your table schemas below. Example:
+#
+# - fqn: "employee"
+#   expected_fields:
+#   - name: "id"
+#     position: 0
+#     status: "ACTIVE"
+#     source_type: "LONG"
+#     logical_type: "hudt_long"
+#     is_primary_key: true
+#   - name: "name"
+#     position: 1
+#     status: "ACTIVE"
+#     source_type: "VARCHAR"
+#     logical_type: "hudt_varchar"
+#     is_primary_key: false

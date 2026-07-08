@@ -1,0 +1,6 @@
+# Template Schema
+# This file provides templates for dynamically generated schemas.
+# Used when the connector needs to discover schema at runtime (e.g., custom fields).
+#
+# Typically used in conjunction with the connector's fetchSchemaFromSource() method.
+# Leave empty if all schemas are statically defined in schema.yml.

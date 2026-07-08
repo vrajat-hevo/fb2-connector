@@ -1,0 +1,32 @@
+.DS_Store
+.idea
+.vscode
+
+bin/main
+bin/test
+
+*/target
+# Ignore Gradle project-specific cache directory
+.gradle
+
+# Ignore Gradle build output directory
+build
+
+logs
+
+*.iml
+
+# Configuration files with sensitive data
+config.json
+generated/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+.python-version
+uv.lock
+pyproject.toml

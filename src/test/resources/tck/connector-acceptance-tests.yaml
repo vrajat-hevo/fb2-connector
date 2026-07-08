@@ -1,0 +1,116 @@
+# =============================================================================
+# TCK (Test Compliance Kit) Configuration
+# =============================================================================
+# This file controls which TCK tests run and how they're configured.
+# Update the placeholders below with your connector-specific values.
+#
+# Documentation: See docs/TCK_INTEGRATION_GUIDE.md for detailed instructions.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Test Execution Control
+# -----------------------------------------------------------------------------
+# All test categories are DISABLED by default.
+# Enable individually by setting: false → true
+# To enable ALL tests at once, replace this block with: test_execution: {}
+
+test_execution:
+  # BASE - Connector initialization (1 test)
+  base:
+    DryRunTest:
+      enabled: false
+    DryRunTestDocker:
+      enabled: false
+
+  # AUTH - Authentication and error handling (6 tests)
+  auth:
+    ApiKeyAuthTest:
+      enabled: false               # 2 tests: valid/invalid credentials
+    NonRetryableErrorTest:
+      enabled: false               # 2 tests: HTTP 400/404 (requires Docker)
+    RetryableErrorTest:
+      enabled: false               # 2 tests: HTTP 500/429 (requires Docker)
+
+  # SCHEMA - Schema extraction (1 test)
+  getSchema:
+    SchemaTests:
+      enabled: false
+
+  # DATA FETCH - Data extraction and validation (4 tests)
+  fetchData:
+    DataTests:
+      enabled: false
+
+  # PROPERTIES - Metadata and config validation (33 tests)
+  properties:
+    MetadataTests:
+      enabled: false               # 11 tests: metadata.yaml validation
+    SourceConfigTests:
+      enabled: false               # 22 tests: source_configuration.yaml validation
+
+# -----------------------------------------------------------------------------
+# Test Configuration
+# -----------------------------------------------------------------------------
+test_config:
+  # Override default configuration with connector-specific values
+  config_overrides:
+    hermes:
+      source_defaults:
+        internal_config:
+          # TODO: Must match rootProject.name from settings.gradle.kts
+          # This is used for Docker image naming: {connector_id}-test:latest
+          connector_id: connector_id
+          connector_version: "1.0"
+          config:
+            # TODO: Add your connector's configuration fields
+            # Examples:
+            # api_key: "your-api-key"
+            # subdomain: "your-subdomain"
+            # access_token: "your-access-token"
+            {}
+
+      connectors:
+        # TODO: Key must match connector_id above (rootProject.name from settings.gradle.kts)
+        "connector_id":
+          # TODO: Must match folder name under src/main/resources/connectors/{connector_name}/
+          connector_name: connector
+          # TODO: Add your API domains
+          target_domains:
+            - "api.example.com"
+          connector_attributes:
+            supports_object_relations: true
+
+  # ---------------------------------------------------------------------------
+  # Auth Test Configuration
+  # ---------------------------------------------------------------------------
+  auth:
+    ApiKeyAuthTest:
+      # Configuration for invalid API key test
+      testInvalidApiKey:
+        config_overrides:
+          hermes:
+            source_defaults:
+              internal_config:
+                config:
+                  # TODO: Provide invalid credentials for negative testing
+                  api_key: invalid-api-key-12345
+
+  # ---------------------------------------------------------------------------
+  # Data Fetch Test Configuration
+  # ---------------------------------------------------------------------------
+  fetchData:
+    DataTests:
+      testFetchData:
+        custom_params:
+          # Set to false when you have expected data CSV files ready
+          disable_data_assertions: false
+          # TODO: List tables that should have offsets after sync (CDC tables)
+          tables_with_offsets: []
+          # TODO: List tables that should have primary keys
+          tables_with_primary_keys: []
+        # Control which objects to test
+        source_objects:
+          # List objects to test (empty = test all objects)
+          include: []
+          # Or use exclude to exclude specific objects:
+          # exclude: []

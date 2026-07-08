@@ -1,0 +1,40 @@
+# Source Configuration - UI fields for connector setup
+# Template placeholders:
+#   - Connector → Connector Name (Display Name)
+#   - connector → connector_id (snake_case)
+#
+# Customize these fields based on your API's authentication requirements.
+
+groups:
+  - type: CONNECTION
+    order: 1
+    title: Connect to your Connector account
+
+fields:
+  - name: base_url
+    display_name: "Base URL"
+    description: "The base URL of the Connector API"
+    type: STRING
+    required: true
+    is_eligible_for_edit: true
+    group:
+      type: CONNECTION
+      field_order: 1
+    importance: HIGH
+    size: 100
+    helper_text:
+      text: "Example: https://api.example.com"
+
+  - name: api_key
+    display_name: "API Key"
+    description: "Your Connector API Key"
+    type: PASSWORD
+    required: true
+    is_eligible_for_edit: true
+    group:
+      type: CONNECTION
+      field_order: 2
+    importance: HIGH
+    size: 100
+    helper_text:
+      text: "API key to authenticate your Connector account with Hevo"

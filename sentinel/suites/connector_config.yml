@@ -1,0 +1,11 @@
+sdlc_connector:
+  type:
+  connector_id:
+  # Connector specific authentication requirements
+  api_key:
+  auth_type:
+  
+#destination creds (SNOWFLAKE,REDSHIFT,BIGQUERY) creds
+snowflake:
+
+

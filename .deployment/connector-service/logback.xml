@@ -1,0 +1,39 @@
+<configuration scan="false">
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>${LOG_FILE_NAME}</file>
+        <append>true</append>
+        <immediateFlush>true</immediateFlush>
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <layout class="ch.qos.logback.contrib.json.classic.JsonLayout">
+                <jsonFormatter class="ch.qos.logback.contrib.jackson.JacksonJsonFormatter">
+                    <prettyPrint>false</prettyPrint>
+                </jsonFormatter>
+                <appendLineSeparator>true</appendLineSeparator>
+                <timestampFormat>yyyy-MM-dd'T'HH:mm:ss.SSSZ</timestampFormat>
+                <timestampFormatTimezoneId>UTC</timestampFormatTimezoneId>
+            </layout>
+        </encoder>
+    </appender>
+
+    <appender name="SESSION_LOGS" class="ch.qos.logback.core.FileAppender">
+        <file>${SESSION_LOGS_FILE_NAME}</file>
+        <append>true</append>
+        <immediateFlush>true</immediateFlush>
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <layout class="ch.qos.logback.classic.PatternLayout">
+                <pattern>%d - %m %n</pattern>
+            </layout>
+        </encoder>
+
+    </appender>
+
+    <!-- only Hevo generated logs -->
+    <logger name="io.hevo" level="info" >
+        <appender-ref ref="SESSION_LOGS"/>
+    </logger>
+
+    <root level="info">
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>

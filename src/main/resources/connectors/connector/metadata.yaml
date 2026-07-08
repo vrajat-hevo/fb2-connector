@@ -1,0 +1,23 @@
+# Connector Metadata
+# Template placeholders:
+#   - CONNECTOR → CONNECTOR_ID (UPPER_SNAKE_CASE)
+#   - Connector → Connector Name (Display Name)
+#   - connector → connector_id (snake_case)
+
+type: CONNECTOR
+standard_type: CONNECTOR
+version: 1.0.0
+display_name: Connector
+logo_url: https://res.cloudinary.com/hevo/image/upload/v1/dashboard/placeholder.png
+dark_mode_logo_url: https://res.cloudinary.com/hevo/image/upload/v1/dashboard/placeholder.png
+description: Connector integrates with the Connector API to sync data to your destination.
+documentation_path: /sources/connector/
+in_beta: true
+categories:
+  - SALES_AND_SUPPORT
+attributes:
+  internal_fields:
+    - IS_DELETED
+  supports_object_relations: true
+  supported_load_modes:
+    - MERGE
